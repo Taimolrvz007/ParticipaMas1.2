@@ -7,6 +7,9 @@ import { prisma } from "./lib/prisma";
 import authRoutes from "./modules/auth/auth.routes";
 import { manejarErrores } from "./middlewares/errores";
 
+import reportesRoutes from "./modules/reportes/reportes.routes";
+
+
 import helmet from "helmet";
 
 
@@ -31,6 +34,7 @@ app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use("/auth", authRoutes);
 app.use(manejarErrores);
 
+app.use("/reportes", reportesRoutes);
 app.listen(PORT, () => {
   console.log(`Servidor en http://localhost:${PORT}`);
 });

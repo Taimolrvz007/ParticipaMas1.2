@@ -14,13 +14,51 @@ enum Rol {
 }
 
 model Usuario {
-  id            String   @id @default(uuid())
+  id            String    @id @default(uuid())
   nombre        String
-  correo        String   @unique
+  correo        String    @unique
   contrasena    String
-  rol           Rol      @default(CIUDADANO)
-  creadoEn      DateTime @default(now())
-  actualizadoEn DateTime @updatedAt
+  rol           Rol       @default(CIUDADANO)
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+  reportes      Reporte[]
 
   @@map("usuarios")
+}
+
+
+enum EstadoReporte {
+  PENDIENTE
+  EN_PROCESO
+  RESUELTO
+  RECHAZADO
+}
+
+enum CategoriaReporte {
+  INFRAESTRUCTURA
+  SEGURIDAD
+  SALUD
+  EDUCACION
+  MEDIO_AMBIENTE
+  SERVICIOS_PUBLICOS
+  OTRO
+}
+
+model Reporte {
+  id            String           @id @default(uuid())
+  titulo        String
+  descripcion   String
+  categoria     CategoriaReporte
+  estado        EstadoReporte    @default(PENDIENTE)
+  latitud       Float
+  longitud      Float
+  direccion     String?
+  autorId       String
+  autor         Usuario          @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime         @default(now())
+  actualizadoEn DateTime         @updatedAt
+
+  @@index([autorId])
+  @@index([estado])
+  @@map("reportes")
 }
