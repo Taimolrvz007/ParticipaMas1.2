@@ -4,6 +4,14 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { prisma } from "./lib/prisma";
 
+import authRoutes from "./modules/auth/auth.routes";
+import { manejarErrores } from "./middlewares/errores";
+
+import helmet from "helmet";
+
+
+
+
 const app = express();
 const PORT = process.env.PORT ?? 3000;
 
@@ -15,6 +23,13 @@ app.get("/salud", async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
   res.json({ ok: true });
 });
+
+//aplicamos helmet para mejorar la seguridad de la aplicación
+app.use(helmet());
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+
+app.use("/auth", authRoutes);
+app.use(manejarErrores);
 
 app.listen(PORT, () => {
   console.log(`Servidor en http://localhost:${PORT}`);
