@@ -1,0 +1,39 @@
+.contenedor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mancha {
+  position: absolute;
+}
+
+.naranja {
+  top: -140px;
+  right: -140px;
+  width: 440px;
+  height: 440px;
+  border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%;
+  background: linear-gradient(135deg, var(--naranja-claro), var(--naranja));
+}
+
+.azul {
+  bottom: -180px;
+  left: -160px;
+  width: 460px;
+  height: 460px;
+  border-radius: 45% 55% 60% 40% / 55% 45% 55% 45%;
+  background: linear-gradient(135deg, var(--azul), var(--turquesa));
+}
+
+.turquesa {
+  bottom: -90px;
+  right: -110px;
+  width: 280px;
+  height: 280px;
+  border-radius: 55% 45% 40% 60% / 50% 60% 40% 50%;
+  background: linear-gradient(135deg, var(--turquesa), var(--azul));
+  opacity: 0.55;
+}

@@ -1,0 +1,28 @@
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill[data-estado="PENDIENTE"] {
+  background: #fff4e0;
+  color: #b26a00;
+}
+
+.pill[data-estado="EN_PROCESO"] {
+  background: #e7f0ff;
+  color: #1d5fd1;
+}
+
+.pill[data-estado="RESUELTO"] {
+  background: #e3f6ea;
+  color: #16803c;
+}
+
+.pill[data-estado="RECHAZADO"] {
+  background: #fde8e7;
+  color: #c5221f;
+}

@@ -1,0 +1,109 @@
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 64px;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--naranja);
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.enlace {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.activo {
+  background: var(--fondo-suave);
+  color: var(--texto);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.botonNegro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--texto);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid var(--borde);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--naranja-claro), var(--naranja));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nombre {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.salir {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .barra {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .nombre {
+    display: none;
+  }
+}

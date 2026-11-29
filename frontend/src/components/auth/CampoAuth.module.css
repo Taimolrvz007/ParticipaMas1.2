@@ -1,0 +1,60 @@
+.grupo {
+  margin-bottom: 18px;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 20px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(17, 19, 23, 0.08);
+  transition: box-shadow 0.15s;
+}
+
+.campo:focus-within {
+  box-shadow: 0 0 0 2px var(--naranja), 0 8px 24px rgba(17, 19, 23, 0.08);
+}
+
+.conError,
+.conError:focus-within {
+  box-shadow: 0 0 0 2px var(--error), 0 8px 24px rgba(17, 19, 23, 0.08);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  color: var(--texto);
+}
+
+.campo input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-weight: 600;
+}
+
+.campo input::placeholder {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.ojo {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.mensaje {
+  margin: 6px 0 0 20px;
+  font-size: 0.8rem;
+  color: var(--error);
+}

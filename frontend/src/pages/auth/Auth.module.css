@@ -1,0 +1,92 @@
+.pagina {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+}
+
+.encabezado {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.saludo {
+  margin: 0;
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.subtitulo {
+  margin: 12px 0 0;
+  font-weight: 500;
+}
+
+.errorGeneral {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.enviar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.circulo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--naranja-claro), var(--naranja));
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 138, 31, 0.4);
+}
+
+.pie {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.pie a {
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: underline;
+}
