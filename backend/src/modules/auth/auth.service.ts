@@ -43,8 +43,10 @@ export async function registrar(datos: {
 
 export async function iniciarSesion(correo: string, contrasena: string) {
   const usuario = await prisma.usuario.findUnique({ where: { correo } });
-  const valido =
-    usuario && (await argon2.verify(usuario.contrasena, contrasena));
+  const valido = await argon2.verify(
+    usuario?.contrasena ?? HASH_FALSO,
+    contrasena
+  );
   if (!usuario || !valido) throw new ErrorHttp(401, "Credenciales inválidas");
 
   return prisma.usuario.findUniqueOrThrow({
@@ -52,6 +54,7 @@ export async function iniciarSesion(correo: string, contrasena: string) {
     select: usuarioPublico,
   });
 }
+
 
 export function obtenerUsuario(id: string) {
   return prisma.usuario.findUnique({ where: { id }, select: usuarioPublico });
