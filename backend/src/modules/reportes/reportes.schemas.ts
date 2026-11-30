@@ -12,7 +12,7 @@ export const crearReporteSchema = z.object({
     "SERVICIOS_PUBLICOS",
     "OTRO",
   ]),
-  latitud: z.number().min(-90).max(90),
-  longitud: z.number().min(-180).max(180),
+  latitud: z.coerce.number().min(-90).max(90),
+  longitud: z.coerce.number().min(-180).max(180),
   direccion: z.string().trim().max(200).optional(),
 });

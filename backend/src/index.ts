@@ -12,6 +12,9 @@ import reportesRoutes from "./modules/reportes/reportes.routes";
 
 import helmet from "helmet";
 
+import path from "node:path";
+
+
 
 
 
@@ -33,6 +36,15 @@ app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 app.use("/auth", authRoutes);
 app.use(manejarErrores);
+
+app.use(
+  "/uploads",
+  (_req, res, next) => {
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+    next();
+  },
+  express.static(path.join(process.cwd(), "uploads"))
+);
 
 app.use("/reportes", reportesRoutes);
 app.listen(PORT, () => {

@@ -9,6 +9,7 @@ const seleccion = {
   latitud: true,
   longitud: true,
   direccion: true,
+  fotoUrl: true,
   creadoEn: true,
   autor: { select: { nombre: true } },
 } as const;
@@ -22,6 +23,7 @@ export function crearReporte(
     latitud: number;
     longitud: number;
     direccion?: string | undefined;
+    fotoUrl?: string | undefined;
   }
 ) {
   return prisma.reporte.create({
