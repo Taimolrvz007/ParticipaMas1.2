@@ -1,0 +1,43 @@
+.encabezado h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.encabezado p {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mapaPanel {
+  position: sticky;
+  top: 84px;
+  isolation: isolate;
+  height: calc(100vh - 108px);
+  min-height: 420px;
+}
+
+@media (max-width: 1000px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+  .mapaPanel {
+    position: relative;
+    top: 0;
+    height: 420px;
+  }
+}

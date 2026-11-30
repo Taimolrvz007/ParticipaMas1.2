@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import type { Reporte } from "../types/Reporte";
+import type { Reporte } from "../types/reporte";
 
 const obtener = (ruta: string) =>
   api<{ reportes: Reporte[] }>(ruta).then((r) => r.reportes);
