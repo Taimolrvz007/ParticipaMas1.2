@@ -22,6 +22,7 @@ export interface Reporte {
   latitud: number;
   longitud: number;
   direccion: string | null;
+  fotoUrl: string | null;
   creadoEn: string;
   autor: { nombre: string };
 }
