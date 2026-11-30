@@ -53,6 +53,7 @@ model Reporte {
   latitud       Float
   longitud      Float
   direccion     String?
+  fotoUrl       String?
   autorId       String
   autor         Usuario          @relation(fields: [autorId], references: [id], onDelete: Cascade)
   creadoEn      DateTime         @default(now())
