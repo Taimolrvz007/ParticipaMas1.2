@@ -16,3 +16,4 @@ export const crearReporteSchema = z.object({
   longitud: z.coerce.number().min(-180).max(180),
   direccion: z.string().trim().max(200).optional(),
 });
+
