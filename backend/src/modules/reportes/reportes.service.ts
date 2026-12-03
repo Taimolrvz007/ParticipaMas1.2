@@ -1,4 +1,6 @@
 import { prisma } from "../../lib/prisma";
+import { ErrorHttp } from "../auth/auth.service";
+import { borrarFoto } from "../../lib/almacenamiento";
 
 const seleccion = {
   id: true,
@@ -46,4 +48,71 @@ export function listarMios(autorId: string) {
     orderBy: { creadoEn: "desc" },
     select: seleccion,
   });
+}
+
+export async function actualizarReporte(
+  id: string,
+  autorId: string,
+  datos: {
+    titulo: string;
+    descripcion: string;
+    categoria: "INFRAESTRUCTURA" | "SEGURIDAD" | "SALUD" | "EDUCACION" | "MEDIO_AMBIENTE" | "SERVICIOS_PUBLICOS" | "OTRO";
+    direccion: string;
+  },
+  nuevaFotoUrl: string | undefined,
+  quitarFoto: boolean
+) {
+  const actual = await prisma.reporte.findFirst({
+    where: { id, autorId },
+    select: { estado: true, fotoUrl: true },
+  });
+  if (!actual) throw new ErrorHttp(404, "Reporte no encontrado");
+  if (actual.estado !== "PENDIENTE") {
+    throw new ErrorHttp(409, "Solo puedes modificar reportes pendientes");
+  }
+
+  let fotoUrl = actual.fotoUrl;
+  if (nuevaFotoUrl) fotoUrl = nuevaFotoUrl;
+  else if (quitarFoto) fotoUrl = null;
+
+  const { count } = await prisma.reporte.updateMany({
+    where: { id, autorId, estado: "PENDIENTE" },
+    data: {
+      titulo: datos.titulo,
+      descripcion: datos.descripcion,
+      categoria: datos.categoria,
+      direccion: datos.direccion || null,
+      fotoUrl,
+    },
+  });
+  if (count === 0) {
+    throw new ErrorHttp(409, "Solo puedes modificar reportes pendientes");
+  }
+
+  if (actual.fotoUrl && actual.fotoUrl !== fotoUrl) {
+    await borrarFoto(actual.fotoUrl);
+  }
+  return prisma.reporte.findUniqueOrThrow({
+    where: { id },
+    select: seleccion,
+  });
+}
+
+export async function eliminarReporte(id: string, autorId: string) {
+  const actual = await prisma.reporte.findFirst({
+    where: { id, autorId },
+    select: { estado: true, fotoUrl: true },
+  });
+  if (!actual) throw new ErrorHttp(404, "Reporte no encontrado");
+  if (actual.estado !== "PENDIENTE") {
+    throw new ErrorHttp(409, "Solo puedes eliminar reportes pendientes");
+  }
+
+  const { count } = await prisma.reporte.deleteMany({
+    where: { id, autorId, estado: "PENDIENTE" },
+  });
+  if (count === 0) {
+    throw new ErrorHttp(409, "Solo puedes eliminar reportes pendientes");
+  }
+  if (actual.fotoUrl) await borrarFoto(actual.fotoUrl);
 }
