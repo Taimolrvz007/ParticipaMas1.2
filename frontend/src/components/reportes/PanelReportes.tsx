@@ -7,6 +7,7 @@ import {
   ETIQUETA_ESTADO,
   formatearFecha,
 } from "../../lib/reportes";
+import { urlFoto } from "../../lib/api";
 import { EtiquetaEstado } from "./EtiquetaEstado";
 import styles from "./PanelReportes.module.css";
 
@@ -108,10 +109,22 @@ export function PanelReportes({ mios, comunidad }: Props) {
               {filtrados.map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <div className={styles.titulo}>{r.titulo}</div>
-                    {r.direccion && (
-                      <div className={styles.sub}>{r.direccion}</div>
-                    )}
+                    <div className={styles.celdaReporte}>
+                      {r.fotoUrl && (
+                        <img
+                          className={styles.miniatura}
+                          src={urlFoto(r.fotoUrl)}
+                          alt=""
+                          loading="lazy"
+                        />
+                      )}
+                      <div>
+                        <div className={styles.titulo}>{r.titulo}</div>
+                        {r.direccion && (
+                          <div className={styles.sub}>{r.direccion}</div>
+                        )}
+                      </div>
+                    </div>
                   </td>
                   <td>{ETIQUETA_CATEGORIA[r.categoria]}</td>
                   <td>

@@ -100,3 +100,17 @@
   text-align: center;
   color: var(--texto-suave);
 }
+
+.celdaReporte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.miniatura {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
