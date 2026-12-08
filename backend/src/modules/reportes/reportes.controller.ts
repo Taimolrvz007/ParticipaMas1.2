@@ -1,8 +1,12 @@
-import type { Request, Response } from "express";
-import { crearReporte, listarComunidad, listarMios } from "./reportes.service";
 import { unlink } from "node:fs/promises";
-import { borrarFoto } from "../../lib/almacenamiento";
-import { actualizarReporte, eliminarReporte } from "./reportes.service";
+import type { Request, Response } from "express";
+import {
+  crearReporte,
+  listarComunidad,
+  listarMios,
+  actualizarReporte,
+  eliminarReporte,
+} from "./reportes.service";
 
 export async function crear(req: Request, res: Response) {
   const fotoUrl = req.file ? `/uploads/${req.file.filename}` : undefined;
@@ -25,14 +29,6 @@ export async function comunidad(_req: Request, res: Response) {
 export async function mios(req: Request, res: Response) {
   res.json({ reportes: await listarMios(req.usuario!.id) });
 }
-
-import {
-  crearReporte,
-  listarComunidad,
-  listarMios,
-  actualizarReporte,
-  eliminarReporte,
-} from "./reportes.service";
 
 export async function actualizar(req: Request, res: Response) {
   const id = String(req.params.id);

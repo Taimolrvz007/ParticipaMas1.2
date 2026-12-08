@@ -114,3 +114,41 @@
   border-radius: 10px;
   object-fit: cover;
 }
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.accion {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.accion:hover {
+  background: var(--fondo-suave);
+}
+
+.accionPeligro {
+  color: var(--error);
+}
+
+.accionPeligro:hover {
+  border-color: #f5c2c0;
+  background: #fde8e7;
+}
+
+.bloqueado {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--texto-suave);
+}
