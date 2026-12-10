@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { Lock, Pencil, Search, Trash2 } from "lucide-react";
 import type { EstadoReporte, Reporte } from "../../types/reporte";
 import {
   ETIQUETA_CATEGORIA,
@@ -9,6 +9,8 @@ import {
 } from "../../lib/reportes";
 import { urlFoto } from "../../lib/api";
 import { EtiquetaEstado } from "./EtiquetaEstado";
+import { ModalEditarReporte } from "./ModalEditarReporte";
+import { ModalEliminarReporte } from "./ModalEliminarReporte";
 import styles from "./PanelReportes.module.css";
 
 interface Props {
@@ -22,6 +24,8 @@ export function PanelReportes({ mios, comunidad }: Props) {
   const [pestana, setPestana] = useState<Pestana>("mios");
   const [busqueda, setBusqueda] = useState("");
   const [estado, setEstado] = useState<EstadoReporte | "TODOS">("TODOS");
+  const [editando, setEditando] = useState<Reporte | null>(null);
+  const [eliminando, setEliminando] = useState<Reporte | null>(null);
 
   const consulta = pestana === "mios" ? mios : comunidad;
 
@@ -103,6 +107,7 @@ export function PanelReportes({ mios, comunidad }: Props) {
                 <th>Estado</th>
                 {pestana === "comunidad" && <th>Autor</th>}
                 <th>Fecha</th>
+                {pestana === "mios" && <th>Acciones</th>}
               </tr>
             </thead>
             <tbody>
@@ -132,11 +137,59 @@ export function PanelReportes({ mios, comunidad }: Props) {
                   </td>
                   {pestana === "comunidad" && <td>{r.autor.nombre}</td>}
                   <td>{formatearFecha(r.creadoEn)}</td>
+                  {pestana === "mios" && (
+                    <td>
+                      {r.estado === "PENDIENTE" ? (
+                        <div className={styles.acciones}>
+                          <button
+                            type="button"
+                            className={styles.accion}
+                            onClick={() => setEditando(r)}
+                            aria-label="Editar reporte"
+                            title="Editar"
+                          >
+                            <Pencil size={16} />
+                          </button>
+                          <button
+                            type="button"
+                            className={`${styles.accion} ${styles.accionPeligro}`}
+                            onClick={() => setEliminando(r)}
+                            aria-label="Eliminar reporte"
+                            title="Eliminar"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      ) : (
+                        <span
+                          className={styles.bloqueado}
+                          title="Este reporte ya no se puede modificar"
+                        >
+                          <Lock size={16} />
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      )}
+
+      {editando && (
+        <ModalEditarReporte
+          key={editando.id}
+          reporte={editando}
+          onCerrar={() => setEditando(null)}
+        />
+      )}
+      {eliminando && (
+        <ModalEliminarReporte
+          key={eliminando.id}
+          reporte={eliminando}
+          onCerrar={() => setEliminando(null)}
+        />
       )}
     </div>
   );
