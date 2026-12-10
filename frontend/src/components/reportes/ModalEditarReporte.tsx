@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ImagePlus } from "lucide-react";
@@ -39,15 +39,19 @@ export function ModalEditarReporte({ reporte, onCerrar }: Props) {
     },
   });
 
+  const urlRef = useRef<string | null>(null);
+
   useEffect(() => {
-    if (!nuevaFoto) {
-      setVistaPrevia(null);
-      return;
-    }
-    const url = URL.createObjectURL(nuevaFoto);
-    setVistaPrevia(url);
-    return () => URL.revokeObjectURL(url);
-  }, [nuevaFoto]);
+    return () => {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
+  }, []);
+
+  function cambiarVistaPrevia(archivo: File | null) {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = archivo ? URL.createObjectURL(archivo) : null;
+    setVistaPrevia(urlRef.current);
+  }
 
   function elegirFoto(e: ChangeEvent<HTMLInputElement>) {
     const archivo = e.target.files?.[0];
@@ -60,11 +64,13 @@ export function ModalEditarReporte({ reporte, onCerrar }: Props) {
     }
     setErrorFoto("");
     setNuevaFoto(archivo);
+    cambiarVistaPrevia(archivo);
     setQuitarFoto(false);
   }
 
   function quitar() {
     setNuevaFoto(null);
+    cambiarVistaPrevia(null);
     setQuitarFoto(true);
     setErrorFoto("");
   }
