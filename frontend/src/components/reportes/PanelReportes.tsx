@@ -9,8 +9,8 @@ import {
 } from "../../lib/reportes";
 import { urlFoto } from "../../lib/api";
 import { EtiquetaEstado } from "./EtiquetaEstado";
-import { ModalEditarReporte } from "./ModalEditarReporte";
-import { ModalEliminarReporte } from "./ModalEliminarReporte";
+import { ModalEditarReporte } from "../ModalEditarReporte";
+import { ModalEliminarReporte } from "../../components/ModalEliminarReporte";
 import styles from "./PanelReportes.module.css";
 
 interface Props {
