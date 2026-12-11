@@ -48,6 +48,7 @@ export async function iniciarSesion(correo: string, contrasena: string) {
     contrasena
   );
   if (!usuario || !valido) throw new ErrorHttp(401, "Credenciales inválidas");
+  if (!usuario.activo) throw new ErrorHttp(403, "Esta cuenta está desactivada");
 
   return prisma.usuario.findUniqueOrThrow({
     where: { id: usuario.id },

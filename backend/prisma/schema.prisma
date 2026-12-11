@@ -22,6 +22,7 @@ model Usuario {
   creadoEn      DateTime  @default(now())
   actualizadoEn DateTime  @updatedAt
   reportes      Reporte[]
+  activo        Boolean  @default(true)
 
   @@map("usuarios")
 }
