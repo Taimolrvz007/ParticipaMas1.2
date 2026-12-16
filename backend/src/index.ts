@@ -3,16 +3,12 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { prisma } from "./lib/prisma";
-
 import authRoutes from "./modules/auth/auth.routes";
 import { manejarErrores } from "./middlewares/errores";
-
 import reportesRoutes from "./modules/reportes/reportes.routes";
-
-
 import helmet from "helmet";
-
 import path from "node:path";
+import adminRoutes from "./modules/admin/admin.routes";
 
 
 
@@ -47,6 +43,8 @@ app.use(
 );
 
 app.use("/reportes", reportesRoutes);
+app.use("/admin", adminRoutes);
+
 app.listen(PORT, () => {
   console.log(`Servidor en http://localhost:${PORT}`);
 });
