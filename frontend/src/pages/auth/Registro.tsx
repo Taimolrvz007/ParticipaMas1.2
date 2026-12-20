@@ -9,6 +9,7 @@ import { FondoManchas } from "../../components/auth/FondoManchas";
 import { CampoAuth } from "../../components/auth/CampoAuth";
 import { registroSchema, type RegistroDatos } from "./schemas";
 import styles from "./Auth.module.css";
+import { rutaInicio } from "../../lib/roles";
 
 export default function Registro() {
   const { usuario, registro } = useAuth();
@@ -20,7 +21,7 @@ export default function Registro() {
     formState: { errors, isSubmitting },
   } = useForm<RegistroDatos>({ resolver: zodResolver(registroSchema) });
 
-  if (usuario) return <Navigate to="/" replace />;
+  if (usuario) return <Navigate to={rutaInicio(usuario.rol)} replace />;
 
   async function enviar(datos: RegistroDatos) {
     setErrorGeneral("");
