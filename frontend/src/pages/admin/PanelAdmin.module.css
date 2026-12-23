@@ -1,0 +1,146 @@
+.encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.encabezado p {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+.botonNegro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--texto);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.contenedorTabla {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th {
+  padding: 10px 20px;
+  background: var(--fondo-suave);
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.tabla td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--borde);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.sub {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.activa {
+  background: #e3f6ea;
+  color: #16803c;
+}
+
+.inactiva {
+  background: #eceef1;
+  color: #5b616b;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.accion {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.accion:hover {
+  background: var(--fondo-suave);
+}
+
+.accion:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.peligro {
+  color: var(--error);
+}
+
+.peligro:hover {
+  border-color: #f5c2c0;
+  background: #fde8e7;
+}
+
+.vacio {
+  margin: 0;
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 700px) {
+  .encabezado {
+    flex-direction: column;
+  }
+}
